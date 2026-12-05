@@ -18,10 +18,10 @@ XRAM_LOC   = 0x0100
 XRAM_SIZE  = 0x0300
 CODE_SIZE  = 0x3800
 
-# Toolchain
-CC         = sdcc
+# Toolchain (some distributions, e.g. Fedora, name the tools sdcc-sdcc and sdcc-packihx)
+CC         = $(if $(shell which sdcc 2>/dev/null),sdcc,sdcc-sdcc)
 OBJCOPY    = objcopy
-PACK_HEX   = packihx
+PACK_HEX   = $(if $(shell which packihx 2>/dev/null),packihx,sdcc-packihx)
 WCHISP    ?= python3 tools/chprog.py
 
 # Compiler Flags
